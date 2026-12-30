@@ -1,173 +1,119 @@
-# 🎵 MELO Music App
+# MELO Music
 
-MELO Music App is a modern Android music streaming application built with **Kotlin** and **Jetpack Compose**, using **Firebase** as the backend. The app focuses on a smooth listening experience, a clean UI, and basic role management (User / Admin).
+An Android app for streaming music and podcasts, built with Kotlin, Jetpack Compose and Firebase. It includes an admin area for managing the catalogue.
 
-- Status: In development
-- Platform: Android
-- Language: Kotlin
-- UI: Jetpack Compose
-- Architecture: MVVM (Model – View – ViewModel)
-- Backend: Firebase (Auth, Firestore, Storage)
+<p align="center">
+  <img src="docs/home.jpg" width="240" alt="Home screen" />
+  <img src="docs/play.jpg" width="240" alt="Player screen" />
+  <img src="docs/chart.jpg" width="240" alt="Chart screen" />
+</p>
 
-## 📌 Overview
-MELO Music App allows users to browse, search, and listen to music. The app supports two main roles: **User** and **Admin**.  
-Users can explore categories, play songs, manage favorites, and view the Now Playing screen. Admins can manage content (add, edit, delete categories, songs, podcasts).
+## Features
 
-## 🎯 Project Goals
-- Build a modern Android app using Jetpack Compose
-- Apply MVVM architecture
-- Practice Firebase integration (Auth, Firestore, Storage)
-- Implement basic music playback features
-- Role-based access control (User / Admin)
-- Organize the project for maintainability and extensibility
+**Listeners**
 
-## 👥 Roles & Features
+- Register and log in with email and password
+- Browse categories, new releases and a play-count chart
+- Search for music and play random tracks
+- Play music and podcasts
+- Save favourites and build playlists
+- Share songs inside the app and comment on podcasts
 
-### 🎧 User
-- Register / Sign in
-- Browse music categories
-- Search songs, artists, and podcasts
-- Music playback (play / pause / next / previous)
-- Seek forward / backward during playback
-- Now Playing screen
-- Add songs to favorites
-- View charts / trending lists
-- Share content
-- Manage user profile
+**Admins**
 
-### 🛠 Admin
-- Sign in as an admin
-- Create / edit / delete music categories
-- Create / edit / delete songs
-- Create / edit / delete podcasts
-- Manage metadata (title, artist, image, audio URL)
+- Add, edit and delete categories, songs and podcasts
+- Upload cover images and audio files
+- View users
 
-## 📱 Main Screens
-- Home: Featured, categories, suggestions
-- Search: Search songs, artists, podcasts
-- Share: Share content
-- Chart: Trending / popular music
-- Play (Now Playing): Playback screen
-- Profile: User info and settings
+## Tech stack
 
-## 🧱 Architecture (MVVM)
-- Model: Data classes and repositories that interact with Firebase
-- View: Screens implemented with Jetpack Compose
-- ViewModel: Business logic, state management, and connecting Model <-> View
+| Area | Technology |
+| --- | --- |
+| Language | Kotlin 1.9 |
+| UI | Jetpack Compose, Material 3, Navigation Compose, Coil |
+| Architecture | ViewModels with Compose screens |
+| Playback | Android `MediaPlayer` in services |
+| Backend | Firebase Authentication, Realtime Database and Cloud Storage |
+| Android | minSdk 24, targetSdk 34 |
 
-This architecture keeps the codebase clear, testable, and maintainable.
+## Getting started
 
-## 📂 Suggested Project Structure
+You need Android Studio and a Firebase project.
+
+1. Clone the repository and open it in Android Studio:
+
+   ```bash
+   git clone https://github.com/ancoldly/melomusic.git
+   ```
+
+2. In the Firebase console, add an Android app with the package name `com.example.myapplication`. Enable **Email/Password** authentication, **Realtime Database** and **Storage**.
+
+3. Download `google-services.json` and replace the file in `app/`.
+
+4. Choose the admin account. The app recognises the admin by an email address written in `Login.kt`, `LoginViewModel.kt` and `HomeScreen.kt`. Replace it with your own.
+
+5. Sync Gradle and run the `app` configuration. Android Studio sets the SDK path in `local.properties` for your machine.
+
+The admin check runs only in the app. Restrict writes in your Firebase security rules as well.
+
+## Project structure
 
 ```text
-app/
-├── data/
-│   ├── model/         # Data models
-│   └── repository/    # Firebase repositories
-├── ui/
-│   ├── home/
-│   ├── search/
-│   ├── chart/
-│   ├── play/
-│   ├── profile/
-│   └── admin/
-├── viewmodel/         # ViewModels
-├── navigation/        # Navigation graph
-└── MainActivity.kt
+app/src/main/java/com/example/myapplication/
+├── admin/          # Admin screens
+├── app/            # Route definitions
+├── components/     # Shared UI, including bottom navigation
+├── data/           # Data models
+├── login/          # Login state and logic
+├── repository/     # Firebase authentication
+├── screens/        # Listener screens
+├── viewmodel/      # State and Realtime Database access
+├── MusicService.kt
+├── PodcastService.kt
+└── Navigation.kt
 ```
 
-## 🛠 Prerequisites (Before Running)
-- Android Studio (latest recommended)
-- Android SDK
-- Firebase project
+## Data model
 
-## ▶️ Installation & Run
+Realtime Database uses these top-level nodes: `users`, `categories`, `songs`, `podcasts`, `playlists`, `favorites`, `listPodcasts`, `commentPodcast` and `sharedMusics`.
 
-1. Clone the repo:
-```bash
-git clone https://github.com/ancoldly/melomusic.git
-cd melomusic
-```
+## More screenshots
 
-2. Open the project in Android Studio:
-- Import the project, sync Gradle.
-- Run on an emulator or physical device.
-
-3. Configure Firebase:
-- Create a Firebase project in the Firebase Console.
-- Enable Authentication (Email/Password or other providers as needed).
-- Create a Firestore Database (choose test or production rules depending on needs).
-- Enable Firebase Storage for storing images and audio files.
-- Download the `google-services.json` file from Firebase Console and place it in the `app/` directory.
-
-4. Configuration:
-- Verify Firebase configuration in the `build.gradle` (app module).
-- If the project uses environment variables or additional secrets (e.g., remote config), configure them according to the README or internal docs.
-
-5. Run:
-- From Android Studio: Run -> app
-- Or use Gradle:
-```bash
-./gradlew assembleDebug
-```
-
-## 🚀 Future Improvements & Suggestions
-- User-managed playlists
-- Offline downloads
-- Improve streaming performance (buffering, caching)
-- Dark theme support
-- Notification and lock-screen playback controls
-- Recommendation engine / personalized suggestions
-
-## 🧾 Suggested Firebase (Firestore) Schema
-- Users: User profiles and role information
-- Categories: Music categories
-- Songs: Song documents (title, artist, imageUrl, audioUrl, categoryId, metadata)
-- Podcasts: Podcast documents
-- Favorites: User favorite songs
-
-## 🤝 Contributing
-- Fork the repository, create a feature/ or bugfix/ branch, and open a PR describing your changes.
-- Follow Kotlin and Jetpack Compose best practices.
-- Open an issue with a clear description when reporting bugs.
-
-## Screenshots / UI mockups
+<details>
+<summary>Show all screens</summary>
 
 <p align="center">
-  <img src="docs/home.jpg" width="240" />
-  <img src="docs/category.jpg" width="240" />
-  <img src="docs/chart.jpg" width="240" />
+  <img src="docs/home.jpg" alt="home screen" width="240" />
+  <img src="docs/category.jpg" alt="category screen" width="240" />
+  <img src="docs/chart.jpg" alt="chart screen" width="240" />
 </p>
 
 <p align="center">
-  <img src="docs/search.jpg" width="240" />
-  <img src="docs/play.jpg" width="240" />
-  <img src="docs/like.jpg" width="240" />
+  <img src="docs/search.jpg" alt="search screen" width="240" />
+  <img src="docs/play.jpg" alt="play screen" width="240" />
+  <img src="docs/like.jpg" alt="like screen" width="240" />
 </p>
 
 <p align="center">
-  <img src="docs/share.jpg" width="240" />
-  <img src="docs/profile.jpg" width="240" />
-  <img src="docs/login.jpg" width="240" />
+  <img src="docs/share.jpg" alt="share screen" width="240" />
+  <img src="docs/profile.jpg" alt="profile screen" width="240" />
+  <img src="docs/login.jpg" alt="login screen" width="240" />
 </p>
 
 <p align="center">
-  <img src="docs/create_playlist.jpg" width="240" />
-  <img src="docs/detail_playlist.jpg" width="240" />
-  <img src="docs/save_playlist.jpg" width="240" />
+  <img src="docs/create_playlist.jpg" alt="create_playlist screen" width="240" />
+  <img src="docs/detail_playlist.jpg" alt="detail_playlist screen" width="240" />
+  <img src="docs/save_playlist.jpg" alt="save_playlist screen" width="240" />
 </p>
 
 <p align="center">
-  <img src="docs/podcast.jpg" width="240" />
-  <img src="docs/admin_category.jpg" width="240" />
-  <img src="docs/admin_music.jpg" width="240" />
+  <img src="docs/podcast.jpg" alt="podcast screen" width="240" />
+  <img src="docs/admin_category.jpg" alt="admin_category screen" width="240" />
+  <img src="docs/admin_music.jpg" alt="admin_music screen" width="240" />
 </p>
 
 <p align="center">
-  <img src="docs/admin_podcast.jpg" width="240" />
+  <img src="docs/admin_podcast.jpg" alt="admin_podcast screen" width="240" />
 </p>
 
-## ✉️ Contact
-- Project: MELO Music App  
-- Developer: hongan.dev  
-- Email: hongan.dev@gmail.com
+</details>
